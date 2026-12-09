@@ -337,6 +337,73 @@
     margin-left: 4px;
     }
 
+    /*======補充教授榮譽獎項、排版修正====*/
+    .pi-flex-container {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin: 2rem auto;
+    max-width: 1000px;
+    }
+
+    .pi-left {
+    width: 280px; /* 照片區塊寬度 */
+    text-align: center;
+    }
+
+    .pi-photo-large {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 方形 */
+    object-fit: cover;
+    border: 6px solid red; /* 紅色外框 */
+    border-radius: 12px; /* 方形但微圓角 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .pi-title-block {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    }
+
+    .pi-right {
+    flex: 1;
+    }
+
+    .pi-profile-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    }
+    /* 獎項區塊 */
+    .awards-box {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .awards-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    }
+
+    .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+    }
+
+    .award-item:last-child {
+    margin-bottom: 0;
+    }
+    .award-icon {
+    font-size: 1.4rem;
+    color: #d4a017; /* 金色獎盃 */
+    }
     </style>
 </head>
 <body>
@@ -364,13 +431,11 @@
             <h1>OBMR Lab</h1>
 
             <!--prof ysng photo(alt explanation) -->
-            <div class="pi-card">
+            <div class="pi-left">
 
-                <img src="taihuayang2.jpg" alt="Prof. Tai-Hua Yang" class="pi-photo">
+                <img src="taihuayang2.jpg" alt="Prof. Tai-Hua Yang" class="pi-photo-large">
 
-                <p class="pi-name">指導教授：楊岱樺 副教授 (Prof. Tai-Hua Yang)</p>
-
-                <div class="pi-title">
+                <div class="pi-title-block">
                     <p>國立成功大學醫學院附設醫院 骨科部 副教授兼主治醫師<br>
                     Associate Professor & Attending Physician, Department of Orthopedics, National Cheng Kung University Hospital</p>
 
@@ -380,15 +445,26 @@
                     <p>國立成功大學 生醫材料研究中心 主任<br>
                     Director, Biomaterials Research Center, National Cheng Kung University</p>
             </div>
-            <!-- ⭐⭐⭐ 這裡 PROFILE 卡片 ⭐⭐⭐ -->
-                <div class="profile-card">
-                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">
-                        Profile
-                    </h3>
-
-                    <p class="profile-text">
-                        楊岱樺醫師現任成大醫院骨科部副教授兼主治醫師、成大生物醫學工程學系副教授及生醫材料研究中心主任。具中西醫學士與生物醫學工程博士學位，並於美國梅約醫學中心完成五年骨科生物力學研究訓練。臨床專長涵蓋手外科、顯微手術、手腕關節鏡與骨折創傷；研究聚焦於手部與腕隧道生物力學、骨科分子生物學、醫學影像人工智慧與創新醫材。自 2017 年起長期教授醫學與相關健康學院課程，曾獲成大教學特優教師，並具完整醫學教育實務經驗。
+            <!-- ⭐⭐⭐ right:這裡 PROFILE 卡片 +awards⭐⭐⭐ -->
+                <div class="pi-right">
+                    <!-- Profile 文字敘述 -->
+                    <p class="pi-profile-text">
+                        楊岱樺醫師具中西醫學士與生物醫學工程博士學位，並於美國梅約醫學中心完成五年骨科生物力學研究訓練。臨床專長涵蓋手外科、顯微手術、手腕關節鏡與骨折創傷；研究聚焦於手部與腕隧道生物力學、骨科分子生物學、醫學影像人工智慧與創新醫材。自 2017 年起長期教授醫學與相關健康學院課程，曾獲成大教學特優教師，並具完整醫學教育實務經驗。
                     </p>
+                    <!-- Awards 區塊 -->
+                    <div class="awards-box">
+                        <h3>🏆 Awards</h3>
+                        <div class="award-item">
+                            <span class="award-icon">🏆</span>
+                            <span>2023–2025 年 第 20–22 屆國家新創獎 精進獎</span>
+                        <div>
+
+                        <div classs="award-item">
+                            <span class="award-icon">🏆</span>
+                            <span>2021 年 Stanford Center on Longevity Design Challenge 全球前八強（研究團隊）</span>
+                        </div>
+                    </div>
+                </div>
            </div>
            <!-- ⭐⭐⭐ PROFILE 卡片結束 ⭐⭐⭐ -->
 
