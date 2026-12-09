@@ -423,12 +423,22 @@
     line-height: 1.8;
     color: var(--text-dark);
     }
+
+     
     /* 背景圖片：只在 pi-flex-container 裡面 */
     .pi-flex-container {
     position: relative; /* ⭐ 讓背景層只在這裡面活動 */
     overflow: hidden;   /* ⭐ 防止背景飛出邊界 */
     min-height: 300px; /* ⭐ 讓背景顯示出來 */
     }
+
+    .pi-flex-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;          /* ⭐ 讓左右內容撐開高度 */
+    align-items: stretch;   /* ⭐ 讓容器有高度 */
+    }
+    
     /* 背景圖片 */
     .bg-fly {
         position: absolute;
@@ -447,6 +457,8 @@
         animation: bgEnter 1.8s ease-out forwards,
                    bgMove 18s linear infinite;
     }
+
+    /* 前景內容 */
     .pi-left,
     .pi-right {
     position: relative;
