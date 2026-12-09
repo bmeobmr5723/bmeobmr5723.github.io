@@ -427,6 +427,7 @@
     .pi-flex-container {
     position: relative; /* ⭐ 讓背景層只在這裡面活動 */
     overflow: hidden;   /* ⭐ 防止背景飛出邊界 */
+    min-height: 300px; /* ⭐ 讓背景顯示出來 */
     }
     /* 背景圖片 */
     .bg-fly {
@@ -435,16 +436,21 @@
         left: 0;
         width: 120%;   /* ⭐ 比容器大一點，避免邊緣露出 */
         height: 120%;
-        background-image: url('你的背景圖.JPG');
+        background-image: url('bgphoto.JPG');
         background-size: cover;
         background-position: center;
         opacity: 0.25; /* ⭐ 淡淡的，不會遮住字 */
-        z-index: 0;    /* ⭐ 在內容後面，但不是整個網站底層 */
+        z-index: 1;    /* ⭐ 在內容後面，但不是整個網站底層 */
         /*filter*/
-        filter: blur(3px) brightness(0.85);
+        filter: blur(8px) brightness(0.85);
         
         animation: bgEnter 1.8s ease-out forwards,
                    bgMove 18s linear infinite;
+    }
+    .pi-left,
+    .pi-right {
+    position: relative;
+    z-index: 2; /* ⭐ 前景在上面 */
     }
     /* 飛入動畫 */
     @keyframes bgEnter {
