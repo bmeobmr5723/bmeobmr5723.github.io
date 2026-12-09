@@ -343,18 +343,23 @@
     overflow: hidden;       /* ⭐ 防止背景飛出去 */
     display: flex;
     gap: 2rem;
-    align-items: flex-start;
+    align-items: stretch;
     margin: 2rem auto;
     max-width: 1000px;
+    min-height: 300px;
     }
 
     .pi-left {
     width: 280px; /* 照片區塊寬度 */
     text-align: left;
+    display: flex;          /* ⭐ 讓圖片撐開高度 */
+    flex-direction: column; /* ⭐ 讓內容正常排列 */
     }
 
     .pi-photo-large {
     width: 100%;
+    height: auto;
+    display: block;
     aspect-ratio: 1 / 1; /* 方形 */
     object-fit: cover;
     border: 6px solid red; /* 紅色外框 */
@@ -424,21 +429,6 @@
     font-size: 1rem;
     line-height: 1.8;
     color: var(--text-dark);
-    }
-
-     
-    /* 背景圖片：只在 pi-flex-container 裡面 */
-    .pi-flex-container {
-    position: relative; /* ⭐ 讓背景層只在這裡面活動 */
-    overflow: hidden;   /* ⭐ 防止背景飛出邊界 */
-    min-height: 300px; /* ⭐ 讓背景顯示出來 */
-    }
-
-    .pi-flex-container {
-    position: relative;
-    overflow: hidden;
-    display: flex;          /* ⭐ 讓左右內容撐開高度 */
-    align-items: stretch;   /* ⭐ 讓容器有高度 */
     }
     
     /* 背景圖片 */
