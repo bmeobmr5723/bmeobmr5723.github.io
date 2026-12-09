@@ -344,7 +344,9 @@
     /*======補充教授榮譽獎項、排版修正====*/
     .pi-flex-container {
     position: relative;     /* ⭐ 必須有：讓背景定位在這裡 */
-    overflow: visible;       /* ⭐ 防止背景飛出去 */
+    overflow: hidden;     /* ⭐ 防止背景飛出去 */
+    border-radius: 16px; /* 搭配 overflow: hidden 讓背景也有圓角 */
+    padding: 1.5rem;     /* 給背景留一點內距呼吸空間 */
     display: flex;
     gap: 2rem;
     align-items: stretch;
@@ -355,6 +357,7 @@
 
     .pi-left {
     width: 280px; /* 照片區塊寬度 */
+    flex-shrink: 0; /* 防止左側照片在空間不足時被擠壓變形 */
     text-align: left;
     display: flex;          /* ⭐ 讓圖片撐開高度 */
     flex-direction: column; /* ⭐ 讓內容正常排列 */
@@ -444,10 +447,10 @@
     /* 背景圖片 */
     .bg-fly {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;   /* ⭐ 比容器大一點，避免邊緣露出 */
-        height: 100%;
+        top: -5%;
+        left: -5%;
+        width: 110%;   /* ⭐ 比容器大一點，避免邊緣露出 */
+        height: 110%;
         background-image: url('bgphoto.jpg');
         background-size: cover;
         background-position: center;
