@@ -423,33 +423,45 @@
     line-height: 1.8;
     color: var(--text-dark);
     }
-    /* 背景圖片容器 */
-    .bg-fly-in {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background-image: url('bgphoto.jpg');
-    background-size: cover;
-    background-position: center;
-
-    opacity: 0; /* 初始透明 */
-    z-index: -1; /* ⭐ 在所有內容後面，不會遮住字 */
-
-    animation: bgFlyIn 1.8s ease-out forwards;
+    /* 背景圖片：只在 pi-flex-container 裡面 */
+    .pi-flex-container {
+    position: relative; /* ⭐ 讓背景層只在這裡面活動 */
+    overflow: hidden;   /* ⭐ 防止背景飛出邊界 */
+    }
+    /* 背景圖片 */
+    .bg-fly {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 120%;   /* ⭐ 比容器大一點，避免邊緣露出 */
+        height: 120%;
+        background-image: url('你的背景圖.JPG');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.25; /* ⭐ 淡淡的，不會遮住字 */
+        z-index: 0;    /* ⭐ 在內容後面，但不是整個網站底層 */
+        /*filter*/
+        filter: blur(3px) brightness(0.85);
+        
+        animation: bgEnter 1.8s ease-out forwards,
+                   bgMove 18s linear infinite;
     }
     /* 飛入動畫 */
-    @keyframes bgFlyIn {
+    @keyframes bgEnter {
         from {
-           transform: scale(1.2) translateY(40px);
+           transform: scale(1.3) translateY(60px);
            opacity: 0;
         }
         to {
             transform: scale(1) translateY(0);
-            opacity: 0.35; /* ⭐ 背景淡淡的，不會搶畫面 */
+            opacity: 0.25;
         }
+    }
+    /* 慢慢移動（漂浮感） */
+    @keyframes bgMove {
+        0%   { transform: translateX(0) translateY(0); }
+        50%  { transform: translateX(-25px) translateY(15px); }
+        100% { transform: translateX(0) translateY(0); }
     }
     </style>
 </head>
@@ -474,11 +486,11 @@
 
     <!-- 上半部：實驗室名稱、指導教授與研究領域 -->
     <div class="hero" id="about">
-        <div class="bg-fly-in"></div>    <!----背景圖咻進來--->
         <div class="hero-content">
             <h1>OBMR Lab</h1>
 
             <div class="pi-flex-container">
+                <div class="bg-fly"></div>   <!-- ⭐ 背景飛入層 -->
                 
             <!--prof ysng photo(alt explanation) -->
             <div class="pi-left">
