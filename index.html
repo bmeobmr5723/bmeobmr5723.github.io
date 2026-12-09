@@ -404,6 +404,25 @@
     font-size: 1.4rem;
     color: #d4a017; /* 金色獎盃 */
     }
+    /* Profile 卡片區塊 */
+    .profile-box {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 1.5rem; /* 與 Awards 保持距離 */
+    }
+    .profile-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    }
+
+    .profile-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    }
     </style>
 </head>
 <body>
@@ -451,12 +470,15 @@
             <!-- ⭐⭐⭐ right:這裡 PROFILE 卡片 +awards⭐⭐⭐ -->
                 <div class="pi-right">
                     <!-- Profile 文字敘述 -->
-                    <p class="pi-profile-text">
+                    <div class="pi-profile-box">
+                        <h3> Profile</h3>
+                        <p>
                         楊岱樺醫師具中西醫學士與生物醫學工程博士學位，並於美國梅約醫學中心完成五年骨科生物力學研究訓練。臨床專長涵蓋手外科、顯微手術、手腕關節鏡與骨折創傷；研究聚焦於手部與腕隧道生物力學、骨科分子生物學、醫學影像人工智慧與創新醫材。自 2017 年起長期教授醫學與相關健康學院課程，曾獲成大教學特優教師，並具完整醫學教育實務經驗。
-                    </p>
+                        </p>
+                </div>
                     <!-- Awards 區塊 -->
                     <div class="awards-box">
-                        <h3>🏆 Awards</h3>
+                        <h3> Awards</h3>
                         <div class="award-item">
                             <span class="award-icon">🏆</span>
                             <span>2023–2025 年 第 20–22 屆國家新創獎 精進獎</span>
