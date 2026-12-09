@@ -339,6 +339,8 @@
 
     /*======補充教授榮譽獎項、排版修正====*/
     .pi-flex-container {
+    position: relative;     /* ⭐ 必須有：讓背景定位在這裡 */
+    overflow: hidden;       /* ⭐ 防止背景飛出去 */
     display: flex;
     gap: 2rem;
     align-items: flex-start;
