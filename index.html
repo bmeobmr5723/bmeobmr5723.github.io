@@ -423,6 +423,34 @@
     line-height: 1.8;
     color: var(--text-dark);
     }
+    /* 背景圖片容器 */
+    .bg-fly-in {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url('網站背景圖.jpg');
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0; /* 初始透明 */
+    z-index: -1; /* ⭐ 在所有內容後面，不會遮住字 */
+
+    animation: bgFlyIn 1.8s ease-out forwards;
+    }
+    /* 飛入動畫 */
+    @keyframes bgFlyIn {
+        from {
+           transform: scale(1.2) translateY(40px);
+           opacity: 0;
+        }
+        to {
+            transform: scale(1) translateY(0);
+            opacity: 0.35; /* ⭐ 背景淡淡的，不會搶畫面 */
+        }
+    }
     </style>
 </head>
 <body>
@@ -446,6 +474,7 @@
 
     <!-- 上半部：實驗室名稱、指導教授與研究領域 -->
     <div class="hero" id="about">
+        <div class="bg-fly-in"></div>    <!----背景圖咻進來--->
         <div class="hero-content">
             <h1>OBMR Lab</h1>
 
