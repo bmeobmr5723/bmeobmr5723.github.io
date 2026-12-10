@@ -226,10 +226,25 @@
         .member-card li {
             padding: 0.35rem 0;
             border-bottom: 1px dashed #dce4ec;
+            display: flex;          /* 讓頭像與文字完美並排對齊 */
+            align-items: center;
         }
 
         .member-card li:last-child {
             border-bottom: none;
+        }
+
+        /* 👇 新增這兩段在下方，自動在男女生前面加上笑臉頭像 */
+        .member-card li.boy::before {
+            content: "👦";          /* 你也可以換成 👨 或 🧑 */
+            margin-right: 0.6rem;   /* 頭像與文字的間距 */
+            font-size: 1.15em;
+        }
+
+        .member-card li.girl::before {
+            content: "👧";          /* 你也可以換成 👩 或 👱‍♀️ */
+            margin-right: 0.6rem;
+            font-size: 1.15em;
         }
 
         /* 頁尾資訊 */
@@ -621,10 +636,10 @@
                     <h3>Ph.D. Students (博士班)</h3>
                     <ul>
                         <!-- 複製 <li> 即可新增成員姓名 -->
-                        <li>博士生姓名 提彼安(Peter)（biomechanics）</li>
-                        <li>博士生姓名 Zulu（biochemicals）</li>
-                        <li>博士生姓名 何蔡萱（biomechanics）</li>
-                        <li>博士生姓名 胡庭斳（Medical imaging）</li>
+                        <li><span class="member-icon">🧑</span>博士生 提彼安(Peter)（biomechanics）</li>
+                        <li><span class="member-icon">👱‍♀️</span>博士生 Zulu（biochemicals）</li>
+                        <li><span class="member-icon">👧</span>博士生 何蔡萱（biomechanics）</li>
+                        <li><span class="member-icon">👩</span>博士生 胡庭斳（Medical imaging）</li>
                     </ul>
                 </div>
 
@@ -633,13 +648,13 @@
                     <h3>Master Students (碩士班)</h3>
                     <ul>
                         <li>碩二 張家豪</li>
-                        <li>碩二 黃玠維</li>
-                        <li>碩二 江兆響</li>
-                        <li>碩二 周尚劼</li>
-                        <li>碩一 陳雋為</li>
-                        <li>碩一 劉諭樺</li>
-                        <li>碩一 黃暐珹</li>
-                        <li>碩一 曾信澐</li>
+                        <li><span class="member-icon">🧑</span>碩二 黃玠維</li>
+                        <li><span class="member-icon">👨</span>碩二 江兆響</li>
+                        <li><span class="member-icon">🧑</span>碩二 周尚劼</li>
+                        <li><span class="member-icon">👨</span>碩一 陳雋為</li>
+                        <li><span class="member-icon">👧</span>碩一 劉諭樺</li>
+                        <li><span class="member-icon">👦</span>碩一 黃暐珹</li>
+                        <li><span class="member-icon">👨</span>碩一 曾信澐</li>
                     </ul>
                 </div>
 
@@ -647,9 +662,9 @@
                 <div class="member-card">
                     <h3>Undergraduate Students (大學部)</h3>
                     <ul>
-                        <li>專題生 陳則諺</li>
-                        <li>專題生 李星王</li>
-                        <li>專題生 池先曜</li>
+                        <li><span class="member-icon">🧑</span>專題生 陳則諺</li>
+                        <li><span class="member-icon">👨</span>專題生 李星王</li>
+                        <li><span class="member-icon">👦</span>專題生 池先曜</li>
                     </ul>
                 </div>
 
